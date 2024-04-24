@@ -34,3 +34,53 @@
 - 마지막까지 노드가 분리되었기 때문에 과적합이 발생했을 가능성이 있고, 이를 <sub>※</sub>하이퍼 파라미터 튜닝을 통해 해결할 수 있다.
 
 <sub>※ 하이퍼 파라미터란, 최적의 훈련 모델을 구현하기 위해 알고리즘의 수치를 조정할 수 있는 변수를 의미한다.</sub>
+
+---
+
+### 교차 검증 (Cross Validation)
+- 기존 방식에서는 데이터 세트에서 학습 데이터 세트와 테스트 데이터 세트를 분리한 뒤 모델 검증을 진행한다.
+- 교차 검증 시, 학습 데이터를 다시 분할하여 학습 데이터와 모델 성능을 1차 평가하는 검증 데이터로 나눈다.
+
+<img src="https://github.com/SOYOUNGdev/study-machine_learning/assets/115638411/09b58de5-16b5-4d7a-b680-f9d6c23e3afe" width="500px">
+
+#### 교차 검증의 장단점
+- 👍특정 데이터 세트에 대한 과적합 방지
+- 👍데이터 세트 규모가 적을 시 과소적합 방지
+- 👎모델 훈련, 모델 평가에 소요되는 시간 증가
+- 즉, 과적합을 피하고 하이퍼 파라미터를 튜닝함으로써 모델을 일반화하고 신뢰성을 증가시키기 위한 목적이다.
+
+#### 교차 검증의 종류
+K-Fold
+- k개의 데이터 폴드 세트를 만든 뒤 k번 만큼 학습과 검증 평가를 반복하여 수행하는 방식.
+- 학습 데이터와 검증 데이터를 정확히 자르기 때문에 타겟 데이터의 비중이 한 곳으로 치중될 수 있다.
+- 예를 들어, 0, 1, 2 중에서 0, 1 두 가지만 잘라서 검증하게 되면 다른 하나의 타겟 데이터를 예측할 수 없게 된다.
+- Stratified K-Fold로 해결한다.
+  
+Stratified K-Fold
+- K-Fold와 마찬가지로 k번 수행하지만, 학습 데이터 세트와 검증 데이터 세트가 가지는 타겟 분포도가 유사하도록 검증한다.
+- 타겟 데이터의 비중을 항상 똑같게 자르기 때문에 데이터가 한 곳으로 치중되는 것을 방지한다.
+
+<img src="https://github.com/SOYOUNGdev/study-machine_learning/assets/115638411/87e8318c-861c-4b96-a839-73c93eae844f" width="600px">
+
+GridSearchCV
+- 교차 검증과 최적의 하이퍼 파라미터 튜닝을 한 번에 할 수 있는 객체이다.
+- max_depth와 min_samples_split에 1차원 정수형 list를 전달하면, 2차원으로 결합하여 격자(Grid)를 만들고, 이 중 최적의 점을 찾아낸다.
+- 딥러닝에서는 학습 속도가 머신러닝에 비해 느리고, 레이어(층)가 깊어질수록 조정해주어야 할 하이퍼 파라미터 값이 많아지기 때문에, RandomSearchCV에서 대략적인 범위를 찾은 다음, GridSearchCV로 디테일을 조정하는 방식을 사용한다.
+
+<img src="https://github.com/SOYOUNGdev/study-machine_learning/assets/115638411/a0555ad4-01cc-4fef-b780-03e5315217f6" width="500px">
+
+#### 편하게 수행할 수 있는 교차 검증
+**cross_val_score(estimator, x, y, cv, scoring)**
+- estimator: classifier 종류 모델이면 내부적으로 stratified K-Fold로 진행된다.
+- x: features
+- y: targets
+- cv: 폴드 세트 개수
+- scoring: 평가 함수, 정확도(accuracy)외에 다른 것은 다른 장에서 배운다.
+
+#### GridSearchCV
+**GridSearchCV(estimator, param_grid, cv, refit, return_train_score)**
+- estimator: 학습할 모델 객체 생성
+- param_grid: dict형태로 전달해야 하며, 주요 key값은 max_depth, min_samples_split이다.
+- cv: 폴드 세트 개수
+- refit: 전달한 모델 객체에 최적의 하이퍼 파라미터로 적용하고자 할 때
+- return_train_score: 교차 검증 점수를 가져올 지에 대해 True 또는 False를 전달한다.
