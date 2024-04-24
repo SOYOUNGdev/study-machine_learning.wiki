@@ -191,3 +191,7 @@
 - 학습률로 하강 속도를 조절할 수 있으며, 너무 크게 주면 발산하고 너무 작게 주면 최소값까지 도달하지 못할 수 있다.
 
 <img src="https://github.com/SOYOUNGdev/study-machine_learning/assets/115638411/70e0608b-9c07-462f-b1a5-1f3fca307c44" style="margin-left: -70px;">
+
+---
+### Multivariate Linear Regression (다변량 선형 회귀)
+- 하나의 종속변수와 여러 독립변수 사이의 관계를 분석하는 기법이다.
