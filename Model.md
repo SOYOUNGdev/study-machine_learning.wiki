@@ -242,3 +242,119 @@ GridSearchCV
 
 > 🚩결과: 약 30.8%
 <img src="https://github.com/SOYOUNGdev/study-machine_learning/assets/115638411/09ef29ec-7db1-441a-a51c-715336e907db" width="200" style="margin-top:20px; margin-left:0">
+
+---
+### 나이브 베이즈 분류 (Naive Bayes Classifier)
+- 텍스트 분류를 위해 전통적으로 사용되는 분류기로서, 분류에 있어서 준수한 성능을 보인다.
+- 베이즈 정리에 기반한 통계적 분류 기법으로서, 정확성도 높고 대용량 데이터에 대한 속도도 빠르다.
+- 반드시 모든 feature가 서로 독립적이여야 한다. 즉, 서로 영향을 미치지 않는 feature들로 구성되어야 한다.
+- 감정 분석, 스팸 메일 필터링, 텍스트 분류, 추천 시스템 등 여러 서비스에서 활용되는 분류 기법이다.
+- 빠르고 정확하고 간단한 분류 방법이지만, 실제 데이터에서  
+  모든 feature가 독립적인 경우는 드물기 때문에 실생활에 적용하기 어려운 점이 있다.
+
+<img src="https://github.com/SOYOUNGdev/study-machine_learning/assets/115638411/8c7d8574-5cb0-40e2-ad58-864165feb2fd" width="400px">
+
+---
+### 서포트 벡터 머신 (SVM, Support Vector Machine)
+- 기존의 분류 방법들은 '오류율 최소화'의 목적으로 설계되었다면, SVM은 두 부류 사이에 존재하는 '여백 최대화'의 목적으로 설계되었다.
+- 분류 문제를 해결하는 지도 학습 모델 중 하나이며, 결정 경계라는 데이터 간 경계를 정의함으로써 분류를 할 수 있다.
+- 새로운 데이터가 경계를 기준으로 어떤 방향에 잡히는지를 확인함으로써 해당 데이터의 카테고리를 예측할 수 있다.
+- 데이터가 어느 카테고리에 속할지 판단하기 위해 가장 적절한 경계인 결정 경계를 찾는 선형 모델이다.  
+
+<img src="https://github.com/SOYOUNGdev/study-machine_learning/assets/115638411/853a6d7e-5e9c-4278-a881-86076850dcfa" width="400px" style="margin-bottom: 60px;">
+
+#### 서포트 벡터 (Support Vector)
+- 결정 경계를 결정하는 데이터(벡터)들을 서포트 벡터라고 부른다.
+- 서포트 벡터들이 결정 경계 (Decision boundary)를 결정한다.
+- 서포트 벡터와 결정 경계간의 거리를 마진(Margin)이라고 부르고, 마진이 크면 클 수록 좋은 결정 경계가 된다.
+- 서포트 벡터들을 통해 결정 경계를 결정하게 되고, 다른 학습 데이터들은 무시될 수 있기 때문에 SVM의 속도가 빠를 수 있다.
+
+#### 결정 경계 (Decision boundary)
+- 새로운 데이터가 들어오더라도 결정 경계를 중심으로 두 집단이 멀리 떨어져 있어야 두 집단을 잘 구분할 수 있기 때문에 일반화하기 쉬워진다.
+- 독립 변수의 차원보다 한 차원 낮아지며, N차원 공간에서 한 차원 낮은 N-1차원의 결정 경계가 생긴다.  
+  즉, 2차원 공간에서는 결정 경계는 선으로 결정되고, 고차원에서는 결정 경계는 선이 아닌 평면 이상의 도형이며, 이를 "초평면(Hyperplane)"이라고 부른다.
+
+<img src="https://github.com/SOYOUNGdev/study-machine_learning/assets/115638411/a2a2bc07-767c-4eab-9b7c-5fc3da7156d1" width="400px" style="margin-bottom: 60px;">  
+
+#### 하드 마진(Hard margin)
+- 매우 엄격하게 집단을 구분하는 방법으로 이상치를 허용해주지 않는 방법이다.
+- 이상치를 허용하지 않기 때문에 과적합이 발생하기 쉽고, 최적의 결정경계를 잘못 구분하거나 못찾는 경우가 생길 수 있다.
+- C(cost)는 패널티를 조절할 수 있고, 값이 커질수록 결정 경계가 데이터에 더 정확하게 맞춰진다.
+- C를 낮추면 일을 덜 하게 하는 것이고, C를 높이면 일을 더 해서 더 섬세하게 찾아낸다.
+- C가 너무 낮으면 underfitting될 가능성이 커지고, C가 너무 높으면 overfitting이 발생할 수 있다.
+
+<img src="https://github.com/SOYOUNGdev/study-machine_learning/assets/115638411/cee26360-9cf8-4a42-9800-1d6b2121e7e4" width="350px" style="margin-bottom: 60px;">
+
+#### 소프트 마진(Soft margin)
+- 이상치를 허용해서 일부 데이터를 잘못 분류하더라도 나머지 데이터를 더욱 잘 분류해주는 방법이다.
+- 이상치 허용으로 인해 데이터의 패턴을 잘 감지하지 못하는 문제점이 생길 수 있다.
+
+<img src="https://github.com/SOYOUNGdev/study-machine_learning/assets/115638411/3b74f86b-4076-4efa-bfe6-c7da14d9e180" width="550px" style="margin-bottom: 60px;">
+
+> 🎈정리  
+> 서포트 벡터 머신 알고리즘을 적용한 SVC 모델의 하이퍼파라미터은 Regularization cost, C에 값을 전달하여 ξ(패널티)를 조절할 수 있다.
+C가 클 수록 loss function에서 오차항인 ξ<sub>i</sub>의 영향력이 커지게 되기 때문에 마진의 크기가 줄어들고(하드 마진), 반대로 C가 작을 수록 마진의 크기가 늘어난다(소프트 마진). 적절히 조절하면 오히려 성능이 좋아질 수 있다.
+
+
+#### 커널 트릭 (Kernel trick)
+- 선형으로 완전히 분류할 수 없는 데이터 분포가 있을 경우 소프트 마진을 통해 어느정도 오류는 허용하는 형태로 분류할 수는 있다.  
+하지만, 더 잘 분류하기 위해서는 차원을 높여야 한다. 이를 고차원 매핑이라고 하고 이 때 커널 트릭을 사용한다.
+- 저차원으로 해결하기 어려운 문제들을 고차원으로 변환시켜서 문제를 해결할 때 사용한다.  
+  
+<img src="https://github.com/SOYOUNGdev/study-machine_learning/assets/115638411/80be87e4-9ede-4865-b00e-153ce0662fe2" width="600px">
+
+- 비선형 데이터일 때 RBF 커널을 사용하고, 선형 데이터일 때 linear 커널을 사용하는 것이 효과적이다.
+- RBF 커널을 사용하게 되면, gamma 하이퍼 파라미터를 조정할 수 있으며, 이는 데이터 포인터들의 영향 범위를 결정한다.
+- gamma가 클수록 하나의 벡터 영향력 거리가 짧아지고, gamma가 작을 수록 거리가 길어진다.
+- 즉, gamma가 클수록 표준편차가 낮아진다. gamma가 너무 작으면 과소적합될 가능성이 크고, 너무 높으면 과대적합의 위험이 있다.
+
+<img src="https://github.com/SOYOUNGdev/study-machine_learning/assets/115638411/cef8cc12-3f93-415e-bf72-9c420158e5e3" width="700px">
+
+---
+### Feature Selection
+- 결과 예측에 있어서, 불필요한 feature들로 인해 모델 예측 성능을 떨어뜨릴 가능성을 사전 제거할 수 있다.
+- 타겟 데이터와 관련이 없는 feature들을 제거하여, 타겟 데이터를 가장 잘 예측하는 feature들의 조합(상관관계가 높은)을 찾아내는 것이 목적이다.
+
+#### 🎈용어 정리
+<table style="margin-left: 0">
+    <tr>
+        <th style="text-align: center">표현</th>
+        <th style="text-align: center">정의</th>
+    </tr>
+    <tr>
+        <td style="text-align: center">Feature Engineering</td>
+        <td style="text-align: center">도메인(기본) 지식을 사용하여 데이터에서 피처를 변형 및 생성</td>
+    </tr>
+    <tr>
+        <td style="text-align: center">Feature Extraction</td>
+        <td style="text-align: center">차원축소 등 새로운 중요 피처를 추출</td>
+    </tr>
+    <tr>
+        <td style="text-align: center">Feature Selection</td>
+        <td style="text-align: center">기존 피처에서 원하는 피처만 선택하는 과정</td>
+    </tr>
+</table>
+
+#### Recursive Feature Elimination (RFE)
+- 모델 최초 학습 이후 feature의 중요도를 선정하는 방식이다.
+- feature의 중요도가 낮은 속성들을 차례로 제거하면서 원하는 feature의 개수가 남을 때까지 반복적으로 학습 및 평가를 수행한다.
+- 경우의 수로 제거해가며 학습을 재수행하기 때문에 시간이 오래 걸린다.
+- 몇 개의 feature를 추출해야 할 지 직접 정의해야 하는 것이 단점이다.
+
+<img src="https://github.com/SOYOUNGdev/study-machine_learning/assets/115638411/bc3e9eb4-a007-4aa6-9884-19edcaf97de7" width="400px">
+
+#### Recursive Feature Elimination Cross Validation (RFECV)
+- RFE의 단점을 보완하기 위해 만들어졌으며, 최고 성능에서의 feature 개수를 알려주고, 해당 feature를 선택해준다.
+- 각 feature마다 Cross Validation을 진행하여 각기 다른 성능을 도출한다.
+- 도출된 성능 수치를 평균 내어 가장 높은 성능을 발휘하는 feature들을 선택한다.
+
+<img src="https://github.com/SOYOUNGdev/study-machine_learning/assets/115638411/5fca0b44-904e-43f8-a79c-c735afc58816" width="600px">
+
+#### Permutation Importance
+- Permutation(순열)이란, 서로 다른 n개의 원소에서 r개를 중복없이 순서에 상관있게 선택하는 혹은 나열하는 것이다. 여기서 원소는 feature이며, 각 feature별로 중복없이 선택하여 feature의 중요도를 검증하는 장식이다.
+- 임의의 feature의 요소 순서를 무작위로 섞은 후 성능 감소에 대한 평균을 구한다.
+- 중요도를 판단하려는 feature의 요소를 noise로 만들어서 전과 후를 비교한 뒤 중요도를 판단한다.
+- 임의의 feature를 noise로 만들었을 때 성능이 떨어진 정도로 feature importance를 판별할 수 있다.
+
+<img src="https://github.com/SOYOUNGdev/study-machine_learning/assets/115638411/3d0b8e3c-5a89-414a-ae17-071f89ccfb5f" width="500px">
+<img src="https://github.com/SOYOUNGdev/study-machine_learning/assets/115638411/86f086df-5796-4cbc-a20a-e1bec19982c5)" width="500px">
