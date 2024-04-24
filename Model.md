@@ -185,3 +185,60 @@ GridSearchCV
 - 보통 F1 Score가 0.7이상일 경우 좋은 모델이라고 간주한다.
 
 <img src="https://github.com/SOYOUNGdev/study-machine_learning/assets/115638411/f66d82ad-cabc-4dc5-8feb-ef0e6ee2c003" width="230px">
+
+---
+
+### 베이즈 추론, 베이즈 정리, 베이즈 추정 (Bayesian Inference)
+- 역확률(inverse probability) 문제를 해결하기 위한 방법으로서, 조건부 확률(P(B|A)))을 알고 있을 때, 정반대인 조건부 확률(P(A|B))을 구하는 방법이다.
+- 추론 대상의 사전 확률과 추가적인 정보를 기반으로 해당 대상의 "사후 확률"을 추론하는 통계적 방법이다.
+- 어떤 사건이 서로 "배반"하는(독립하는) 원인 둘에 의해 일어난다고 하면, 실제 사건이 일어났을 때 이 사건이 두 원인 중 하나일 확률을 구하는 방식이다.
+- 어떤 상황에서 N개의 원인이 있을 때, 실제 사건이 발생하면 N개 중 한 가지 원인일 확률을 구하는 방법이다.
+- 기존 사건들의 확률을 알 수 없을 때, 전혀 사용할 수 없는 방식이다.
+- 하지만, 그 간 데이터가 쌓이면서, 기존 사건들의 확률을 대략적으로 뽑아낼 수 있게 되었다.
+- 이로 인해, 사회적 통계나 주식에서 베이즈 정리 활용이 필수로 꼽히고 있다.  
+
+> ##### 예시
+질병 A의 양성판정 정확도가 80%인 검사기가 있다. 검사를 시행해서 양성이 나왔다면, 이 사람이 80%의 확률로 병에 걸렸다고 이야기할 수 없다. 왜냐하면 검사기가 알려주는 확률과 양성일 경우 질병을 앓고 있을 확률은 조건부 확률의 의미에서 정반대이기 때문이다.  
+<table style="width:50%; margin-left: 50px">
+    <tr>
+        <th>전제</th>
+        <th>관심 사건</th>
+        <th>확률</th>
+    </tr>
+    <tr>
+        <th>병을 앓고 있다</th>
+        <th>양성이다</th>
+        <th>80%</th>
+    </tr>
+    <tr>
+        <th>양성이다</th>
+        <th>병을 앓고 있다</th>
+        <th>알수 없음</th>
+    </tr>
+</table>  
+
+> 이런 식의 확률을 구해야 하는 문제를 역확률 문제라고 하고 이를 베이즈 추론을 활용하여 구할 수 있다.  
+단, 검사 대상인 질병의 유병률(사전 확률, 기존 사건들의 확률)을 알고 있어야 한다.  
+전세계 인구 중 10%의 사람들이 질병 A를 앓는다고 가정한다.
+
+
+<div style="width: 60%; display:flex; margin-top: -20px; margin-left:30px">
+    <div>
+        <img src="https://github.com/SOYOUNGdev/study-machine_learning/assets/115638411/5b6bfaf5-499b-4348-856b-06b6e63c582e" width="300" style="margin-top:20px; margin-left:0">
+    </div>
+    <div style="margin-top: 28px; margin-left: 20px">
+        <img src="https://github.com/SOYOUNGdev/study-machine_learning/assets/115638411/2ede59b4-49b8-4421-b182-60f969336142" width="310" style="margin-top:20px; margin-left:0">
+    </div>
+</div>  
+
+<div style="width: 60%; display:flex; margin-left:30px">
+    <div>
+        <img src="https://github.com/SOYOUNGdev/study-machine_learning/assets/115638411/ea166d82-77cc-42aa-8fde-b8219c0e705c" width="800" style="margin-top:20px; margin-left:0">
+    </div>
+    <div style="margin-top: 28px; margin-left: 20px">
+        <img src="https://github.com/SOYOUNGdev/study-machine_learning/assets/115638411/4b57c981-b3f9-4250-b5be-6a4e09d4ff74" width="550" style="margin-top:-8px; margin-left:0">
+    </div>
+</div>  
+
+> 🚩결과: 약 30.8%
+<img src="https://github.com/SOYOUNGdev/study-machine_learning/assets/115638411/09ef29ec-7db1-441a-a51c-715336e907db" width="200" style="margin-top:20px; margin-left:0">
