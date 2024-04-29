@@ -206,3 +206,18 @@
 - 하지만 상대적으로 훈련 속도가 빨라서 시간적 효율이 높다.
 
 <img src="https://github.com/SOYOUNGdev/study-machine_learning/assets/115638411/a9bbe07c-2197-4d6b-a19e-1acc1068e55a" width="500px">
+
+---
+### Decision Tree Regression (회귀 트리)
+- 결정 트리와 결정 트리 기반의 앙상블 알고리즘은 분류뿐 아니라 회귀분석도 가능하다.
+- 분류와 유사하게 분할하며, 최종 분할 후 각 분할 영역에서 실제 데이터까지의 거리들의 평균 값으로 학습 및 예측을 수행한다.
+
+<img src="https://github.com/SOYOUNGdev/study-machine_learning/assets/115638411/1b57ef83-4a9c-42f8-a28b-8d1c6276334b" width="600px" style="margin-left: 20px;">
+
+- 회귀 트리 역시 복잡한 트리 구조를 가질 경우 과적합의 위험이 있고, 트리 크기와 노드의 개수 제한 등으로 개선해야 한다.
+
+<img src="https://github.com/SOYOUNGdev/study-machine_learning/assets/115638411/135fae2c-c38b-4e49-a5f5-4261da94fb24" width="600px" style="margin-left: 20px;">
+
+- 독립 변수들과 종속 변수 사이의 관계가 상당히 비선형적일 경우 사용하는 것이 좋다.
+
+<img src="https://github.com/SOYOUNGdev/study-machine_learning/assets/115638411/47e99b43-0148-4e57-8311-87f732b010c5" width="800px" style="margin-left: 20px;">
